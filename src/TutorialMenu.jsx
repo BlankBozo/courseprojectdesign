@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import './TutorialMenu.css'
 
 const buttons = [
@@ -9,6 +10,17 @@ const buttons = [
 ]
 
 function TutorialMenu({ onNavigate, onBack }) {
+  useEffect(() => {
+    const prevBody = document.body.style.overflow
+    const prevHtml = document.documentElement.style.overflow
+    if (document.body) document.body.style.overflow = 'hidden'
+    if (document.documentElement) document.documentElement.style.overflow = 'hidden'
+    return () => {
+      if (document.body) document.body.style.overflow = prevBody
+      if (document.documentElement) document.documentElement.style.overflow = prevHtml
+    }
+  }, [])
+
   const playClick = () => {
     try {
       const ctx = new (window.AudioContext || window.webkitAudioContext)()
@@ -32,7 +44,7 @@ function TutorialMenu({ onNavigate, onBack }) {
   }
 
   return (
-    <div className="tutorial-shell">
+    <div className="tutorial-shell no-scroll">
       <div className="tutorial-grid-overlay" aria-hidden="true" />
       <div className="tutorial-panel">
         <header className="tutorial-header">

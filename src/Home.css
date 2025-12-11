@@ -1,0 +1,149 @@
+.home-container {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #000000 0%, #1A004D 50%, #4B3BA8 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flicker-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.35), transparent 45%),
+    rgba(255, 255, 255, 0.15);
+  mix-blend-mode: screen;
+  animation: flickerWhite 1.6s steps(2, end) infinite;
+  z-index: 5;
+}
+
+.sprites-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.tetris-sprite {
+  position: absolute;
+  width: 60px;
+  height: auto;
+  max-width: 60px;
+  max-height: 60px;
+  object-fit: contain;
+  opacity: 0.7;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+  transform-origin: center center;
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+  will-change: transform, left, top;
+}
+
+.tetris-sprite:hover {
+  opacity: 1;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.5));
+}
+
+.home-content {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  gap: 3rem;
+}
+
+.buttons-container {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  align-items: center;
+}
+
+.home-button {
+  width: 280px;
+  padding: 1.5rem 3.5rem;
+  font-size: 1.8rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.home-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.home-button:hover::before {
+  left: 100%;
+}
+
+.game-title {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 2.5rem;
+  color: #ffffff;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  margin: 0;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.history-button {
+  background: linear-gradient(135deg, #ff6b6b 0%, #cc4444 100%);
+  color: #ffffff;
+  border: 2px solid #ff6b6b;
+}
+
+.history-button:hover {
+  background: linear-gradient(135deg, #ff7b7b 0%, #dd5555 100%);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4);
+}
+
+.tutorial-button {
+  background: linear-gradient(135deg, #00d4ff 0%, #0099cc 100%);
+  color: #ffffff;
+  border: 2px solid #00d4ff;
+}
+
+.tutorial-button:hover {
+  background: linear-gradient(135deg, #00e5ff 0%, #00aadd 100%);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(0, 212, 255, 0.4);
+}
+
+.home-button:active {
+  transform: translateY(-1px);
+}
+
+@keyframes flickerWhite {
+  0% { opacity: 0; }
+  25% { opacity: 0.5; }
+  50% { opacity: 0; }
+  75% { opacity: 0.5; }
+  100% { opacity: 0; }
+}

@@ -1,0 +1,218 @@
+import { useEffect, useState } from 'react'
+import './Home.css'
+
+// Import all sprite images
+import sprite1 from './assets/sprite_1.png'
+import sprite2 from './assets/sprite_2.png'
+import sprite3 from './assets/sprite_3.png'
+import sprite4 from './assets/sprite_4.png'
+import sprite5 from './assets/sprite_5.png'
+import sprite6 from './assets/sprite_6.png'
+import sprite7 from './assets/sprite_7.png'
+import sprite8 from './assets/sprite_8.png'
+import sprite9 from './assets/sprite_9.png'
+import sprite10 from './assets/sprite_10.png'
+import sprite11 from './assets/sprite_11.png'
+import sprite12 from './assets/sprite_12.png'
+import sprite13 from './assets/sprite_13.png'
+import sprite14 from './assets/sprite_14.png'
+import sprite15 from './assets/sprite_15.png'
+import sprite16 from './assets/sprite_16.png'
+import sprite17 from './assets/sprite_17.png'
+import sprite18 from './assets/sprite_18.png'
+import sprite19 from './assets/sprite_19.png'
+import sprite20 from './assets/sprite_20.png'
+import sprite21 from './assets/sprite_21.png'
+import sprite22 from './assets/sprite_22.png'
+import sprite23 from './assets/sprite_23.png'
+import sprite24 from './assets/sprite_24.png'
+import sprite25 from './assets/sprite_25.png'
+import sprite26 from './assets/sprite_26.png'
+import sprite27 from './assets/sprite_27.png'
+import sprite28 from './assets/sprite_28.png'
+import sprite29 from './assets/sprite_29.png'
+import sprite30 from './assets/sprite_30.png'
+import sprite31 from './assets/sprite_31.png'
+import sprite32 from './assets/sprite_32.png'
+import sprite33 from './assets/sprite_33.png'
+import sprite34 from './assets/sprite_34.png'
+import sprite35 from './assets/sprite_35.png'
+import sprite36 from './assets/sprite_36.png'
+import sprite37 from './assets/sprite_37.png'
+import sprite38 from './assets/sprite_38.png'
+
+const allSprites = [
+  sprite1, sprite2, sprite3, sprite4, sprite5, sprite6, sprite7, sprite8,
+  sprite9, sprite10, sprite11, sprite12, sprite13, sprite14, sprite15, sprite16,
+  sprite17, sprite18, sprite19, sprite20, sprite21, sprite22, sprite23, sprite24,
+  sprite25, sprite26, sprite27, sprite28, sprite29, sprite30, sprite31, sprite32,
+  sprite33, sprite34, sprite35, sprite36, sprite37, sprite38
+]
+
+function Home() {
+  const [spritePositions, setSpritePositions] = useState([])
+
+  useEffect(() => {
+    // Initialize sprites with random positions and velocities
+    const SPRITE_SIZE = 60 // pixels
+    const MIN_SPACING = 8 // percentage for initial placement
+    
+    const sprites = allSprites.map((sprite, index) => {
+      // Random starting position
+      const leftPercent = Math.random() * 100
+      const topPercent = Math.random() * 100
+      
+      // Random velocity (much faster movement)
+      const speed = 0.05 + Math.random() * 0.1 // 0.05-0.15% per frame
+      const angle = Math.random() * Math.PI * 2
+      const vx = Math.cos(angle) * speed
+      const vy = Math.sin(angle) * speed
+      
+      // Random rotation speed
+      const rotationSpeed = (Math.random() - 0.5) * 2 // -1 to 1 degrees per frame
+      let rotation = Math.random() * 360
+      
+      return {
+        src: sprite,
+        x: leftPercent,
+        y: topPercent,
+        vx: vx,
+        vy: vy,
+        rotation: rotation,
+        rotationSpeed: rotationSpeed,
+        size: SPRITE_SIZE
+      }
+    })
+    
+    setSpritePositions(sprites)
+    
+    // Animation loop
+    let animationFrameId
+    let lastTime = performance.now()
+    
+    const animate = (currentTime) => {
+      const deltaTime = currentTime - lastTime
+      lastTime = currentTime
+      
+      // Update sprite positions
+      setSpritePositions(prevSprites => {
+        const updatedSprites = prevSprites.map((sprite, index) => {
+          let { x, y, vx, vy, rotation, rotationSpeed } = sprite
+          
+          // Update position
+          x += vx
+          y += vy
+          
+          // Wrap around screen edges
+          if (x < -4) x = 100 + 4 // Wrap from left to right
+          if (x > 104) x = -4 // Wrap from right to left
+          if (y < -4) y = 100 + 4 // Wrap from top to bottom
+          if (y > 104) y = -4 // Wrap from bottom to top
+          
+          // Update rotation
+          rotation += rotationSpeed
+          if (rotation >= 360) rotation -= 360
+          if (rotation < 0) rotation += 360
+          
+          return { ...sprite, x, y, rotation }
+        })
+        
+        // Check for collisions and bounce - create new array to avoid mutations
+        const finalSprites = [...updatedSprites]
+        const collisionDistance = 4
+        
+        for (let i = 0; i < finalSprites.length; i++) {
+          for (let j = i + 1; j < finalSprites.length; j++) {
+            const sprite1 = finalSprites[i]
+            const sprite2 = finalSprites[j]
+            
+            // Calculate distance between sprites
+            const dx = sprite1.x - sprite2.x
+            const dy = sprite1.y - sprite2.y
+            const distance = Math.sqrt(dx * dx + dy * dy)
+            
+            if (distance < collisionDistance && distance > 0) {
+              // Calculate collision angle
+              const angle = Math.atan2(dy, dx)
+              
+              // Calculate speeds
+              const speed1 = Math.sqrt(sprite1.vx * sprite1.vx + sprite1.vy * sprite1.vy)
+              const speed2 = Math.sqrt(sprite2.vx * sprite2.vx + sprite2.vy * sprite2.vy)
+              
+              // Bounce angle with slight randomness
+              const bounceAngle1 = angle + Math.PI + (Math.random() - 0.5) * 0.5
+              const bounceAngle2 = angle + (Math.random() - 0.5) * 0.5
+              
+              // Separate sprites to prevent overlap
+              const separation = (collisionDistance - distance) / 2
+              
+              // Create new sprite objects with updated velocities and positions
+              finalSprites[i] = {
+                ...sprite1,
+                vx: Math.cos(bounceAngle1) * speed1,
+                vy: Math.sin(bounceAngle1) * speed1,
+                x: sprite1.x + Math.cos(angle) * separation,
+                y: sprite1.y + Math.sin(angle) * separation
+              }
+              
+              finalSprites[j] = {
+                ...sprite2,
+                vx: Math.cos(bounceAngle2) * speed2,
+                vy: Math.sin(bounceAngle2) * speed2,
+                x: sprite2.x - Math.cos(angle) * separation,
+                y: sprite2.y - Math.sin(angle) * separation
+              }
+            }
+          }
+        }
+        
+        return finalSprites
+      })
+      
+      animationFrameId = requestAnimationFrame(animate)
+    }
+    
+    animationFrameId = requestAnimationFrame(animate)
+    
+    return () => {
+      if (animationFrameId) {
+        cancelAnimationFrame(animationFrameId)
+      }
+    }
+  }, [])
+
+  return (
+    <div className="home-container">
+      <div className="sprites-container">
+        {spritePositions.map((sprite, index) => (
+          <img
+            key={index}
+            src={sprite.src}
+            alt={`Tetris piece ${index + 1}`}
+            className="tetris-sprite"
+            style={{
+              left: `${sprite.x}%`,
+              top: `${sprite.y}%`,
+              transform: `rotate(${sprite.rotation}deg)`,
+              transition: 'none', // Disable CSS transitions for smooth JavaScript animation
+            }}
+          />
+        ))}
+      </div>
+      <div className="home-content">
+        <h1 className="game-title">Tetris: From Zero To Max</h1>
+        <div className="buttons-container">
+          <button className="home-button tutorial-button">
+            Tutorial
+          </button>
+          <button className="home-button history-button">
+            History
+          </button>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export default Home
+
